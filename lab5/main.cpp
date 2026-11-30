@@ -1,0 +1,100 @@
+#include <iostream>
+#include <SFML/Graphics.hpp>
+#include <vector>
+#include "stone.h"
+#include "Pilka.h"
+#include "Paletka.h"
+#include "Game.h"
+#include "Menu.h"
+
+using namespace std;
+
+int main()
+{
+	const float width = 640;
+	const float height = 480;
+
+	sf::RenderWindow m_window;
+	m_window.create(sf::VideoMode(static_cast<unsigned int>(width), static_cast<unsigned int>(height)), "arkanoid");
+	m_window.setFramerateLimit(60);
+
+	game Game(m_window);
+
+	enum class GameState { Menu, Playing, Scores, Exiting };
+
+	Menu menu(width, height);
+	GameState currentState = GameState::Menu;
+
+	while (m_window.isOpen())
+	{
+		sf::Event event;
+		while (m_window.pollEvent(event))
+		{
+			if (event.type == sf::Event::Closed)
+			{
+				m_window.close();
+			}
+
+			if (event.type == sf::Event::KeyPressed)
+			{
+				if (currentState == GameState::Menu)
+				{
+					if (event.key.code == sf::Keyboard::Up || event.key.code == sf::Keyboard::W)
+					{
+						menu.przesunG();
+					}
+					else if (event.key.code == sf::Keyboard::Down || event.key.code == sf::Keyboard::S)
+					{
+						menu.przesunD();
+					}
+					else if (event.key.code == sf::Keyboard::Enter)
+					{
+						switch (menu.getSelectedItem())
+						{
+						case 0: // Nowa gra
+							currentState = GameState::Playing;
+							break;
+						case 1: // Ostatnie wyniki
+							currentState = GameState::Scores;
+							break;
+						case 2: // Wyjscie
+							currentState = GameState::Exiting;
+							break;
+						}
+					}
+				}
+				else if (event.key.code == sf::Keyboard::Escape)
+				{
+					// Powrót do menu z rozgrywki lub ekranu wyników
+					currentState = GameState::Menu;
+				}
+			}
+		}
+
+		m_window.clear(sf::Color(20, 20, 30));
+
+		switch (currentState)
+		{
+		case GameState::Menu:
+			menu.draw(m_window);
+			break;
+
+		case GameState::Playing:
+			Game.update();
+			Game.render();
+			break;
+
+		case GameState::Scores:
+			// Miejsce na rysowanie ekranu wyników (powrót klawiszem Esc)
+			break;
+
+		case GameState::Exiting:
+			m_window.close();
+			break;
+		}
+
+		m_window.display();
+	}
+
+	return 0;
+}
