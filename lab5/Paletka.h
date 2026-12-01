@@ -59,6 +59,13 @@ public:
         target.draw(shape);
     }
 
+	void setPosition(float newX, float newY)
+	{
+		x = newX;
+		y = newY;
+		shape.setPosition(x, y);
+	}
+
     float getX() const { return x; }
     float getY() const { return y; }
     float getSzerokosc() const { return szerokosc; }

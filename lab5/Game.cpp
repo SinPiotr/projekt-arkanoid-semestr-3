@@ -75,3 +75,9 @@ void game::render()
     
 }
 
+void game::load(const sf::Vector2f paletka, const sf::Vector2f pilkav, const sf::Vector2f pilkap, const std::vector<Stone>& blocks)
+{
+	m_paletka.setPosition(paletka.x, paletka.y);
+	m_pilka.setPosition(pilkap.x, pilkap.y, pilkav.x, pilkav.y);
+	this->blocks = blocks;
+}

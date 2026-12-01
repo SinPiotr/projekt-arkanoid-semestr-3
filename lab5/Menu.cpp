@@ -14,17 +14,22 @@ Menu::Menu(float width, float height)
 	menu[0].setFillColor(sf::Color::Cyan);
 	menu[0].setStyle(sf::Text::Bold);
 	menu[0].setString("Nowa gra");
-	menu[0].setPosition(sf::Vector2f(width / 3.f, height / (MAX_LICZBA_POZIOMOW + 1) * 1.f));
+	menu[0].setPosition(sf::Vector2f(width / 4.f, height / (MAX_LICZBA_POZIOMOW + 1) * 1.f));
 
 	menu[1].setFont(font);
 	menu[1].setFillColor(sf::Color::White);
 	menu[1].setString("Ostatnie wyniki");
-	menu[1].setPosition(sf::Vector2f(width / 3.f, height / (MAX_LICZBA_POZIOMOW + 1) * 2.f));
+	menu[1].setPosition(sf::Vector2f(width / 4.f, height / (MAX_LICZBA_POZIOMOW + 1) * 2.f));
 
 	menu[2].setFont(font);
 	menu[2].setFillColor(sf::Color::White);
-	menu[2].setString("Wyjscie");
-	menu[2].setPosition(sf::Vector2f(width / 3.f, height / (MAX_LICZBA_POZIOMOW + 1) * 3.f));
+	menu[2].setString("Wczytaj stan gry");
+	menu[2].setPosition(sf::Vector2f(width / 4.f, height / (MAX_LICZBA_POZIOMOW + 1) * 3.f));
+
+	menu[3].setFont(font);
+	menu[3].setFillColor(sf::Color::White);
+	menu[3].setString("Wyjscie");
+	menu[3].setPosition(sf::Vector2f(width / 4.f, height / (MAX_LICZBA_POZIOMOW + 1) * 4.f));
 }
 
 void Menu::draw(sf::RenderWindow& window)

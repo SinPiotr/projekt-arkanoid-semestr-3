@@ -106,7 +106,19 @@ public:
 		target.draw(shape);
 	}
 
-	float getX() { return x; }
-	float getY() { return y; }
-	float getPromien() { return promien; }
+	void setPosition(float newX, float newY, float newPredkoscX, float newPredkoscY)
+	{
+		x = newX;
+		y = newY;
+		predkosc_x = newPredkoscX;
+		predkosc_y = newPredkoscY;
+		shape.setPosition(x, y);
+	}
+
+
+	float getX() const { return x; }
+	float getY() const { return y; }
+	float getPromien() const { return promien; }
+	float getPredkoscX() const { return predkosc_x; }
+	float getPredkoscY() const { return predkosc_y; }
 };

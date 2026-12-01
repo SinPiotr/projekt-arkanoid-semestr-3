@@ -6,6 +6,7 @@
 #include "Paletka.h"
 #include "Game.h"
 #include "Menu.h"
+#include "GameState.h"
 
 using namespace std;
 
@@ -20,10 +21,13 @@ int main()
 
 	game Game(m_window);
 
-	enum class GameState { Menu, Playing, Scores, Exiting };
+	enum class GameStatus { Menu, Playing, Scores, Load, Exiting };
+
+	GameState gameState;
+	
 
 	Menu menu(width, height);
-	GameState currentState = GameState::Menu;
+	GameStatus currentState = GameStatus::Menu;
 
 	while (m_window.isOpen())
 	{
@@ -37,7 +41,7 @@ int main()
 
 			if (event.type == sf::Event::KeyPressed)
 			{
-				if (currentState == GameState::Menu)
+				if (currentState == GameStatus::Menu)
 				{
 					if (event.key.code == sf::Keyboard::Up || event.key.code == sf::Keyboard::W)
 					{
@@ -52,13 +56,16 @@ int main()
 						switch (menu.getSelectedItem())
 						{
 						case 0: // Nowa gra
-							currentState = GameState::Playing;
+							currentState = GameStatus::Playing;
 							break;
 						case 1: // Ostatnie wyniki
-							currentState = GameState::Scores;
+							currentState = GameStatus::Scores;
 							break;
-						case 2: // Wyjscie
-							currentState = GameState::Exiting;
+						case 2: // Wczytaj stan gry
+							currentState = GameStatus::Load;
+							break;
+						case 3: // Wyjscie
+							currentState = GameStatus::Exiting;
 							break;
 						}
 					}
@@ -66,7 +73,20 @@ int main()
 				else if (event.key.code == sf::Keyboard::Escape)
 				{
 					// Powrót do menu z rozgrywki lub ekranu wyników
-					currentState = GameState::Menu;
+					currentState = GameStatus::Menu;
+				}
+	
+			}
+			if (event.key.code == sf::Keyboard::P)
+			{
+				gameState.capture(Game.getPaddle(), Game.getBall(), Game.getBlocks());
+				if(!gameState.saveToFile("game_state.txt"))
+				{
+					cout << "Błąd podczas zapisu stanu gry." << std::endl;
+				}
+				else
+				{
+					cout << "Stan gry zapisany pomyślnie." << std::endl;
 				}
 			}
 		}
@@ -75,20 +95,25 @@ int main()
 
 		switch (currentState)
 		{
-		case GameState::Menu:
+		case GameStatus::Menu:
 			menu.draw(m_window);
 			break;
 
-		case GameState::Playing:
+		case GameStatus::Playing:
 			Game.update();
 			Game.render();
 			break;
 
-		case GameState::Scores:
+		case GameStatus::Scores:
 			// Miejsce na rysowanie ekranu wyników (powrót klawiszem Esc)
 			break;
 
-		case GameState::Exiting:
+		case GameStatus::Load:
+			gameState.loadFromFile("game_state.txt");
+			Game.load(gameState.getPaddlePosition(), gameState.getBallVelocity(), gameState.getBallPosition(), gameState.getBlocks());
+			currentState = GameStatus::Playing;
+			break;
+		case GameStatus::Exiting:
 			m_window.close();
 			break;
 		}

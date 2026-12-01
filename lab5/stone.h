@@ -15,6 +15,7 @@ private:
 	int m_hp;
 	bool m_isAlive;
 	static const std::array<sf::Color, 4> m_colorLUT;
+	
 
 public:
 
@@ -32,6 +33,10 @@ public:
 	
 
 	void draw(sf::RenderWindow& window);
+
+	int getHP() const { return m_hp; }
+	bool isAlive() const { return m_isAlive; }
+	static const std::array<sf::Color, 4>& getColorLUT() { return m_colorLUT; }
 
 	
 
