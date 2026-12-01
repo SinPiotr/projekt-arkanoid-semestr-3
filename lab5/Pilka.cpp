@@ -1,6 +1,9 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include "Pilka.h"
+#include "stone.h"
+#include "Paletka.h"
+
 
 
 void Pilka::set()
@@ -89,9 +92,9 @@ bool Pilka::colideBlock(const Stone& block)
 	return false;
 }
 
-void Pilka::draw(sf::RenderWindow& window)
+void Pilka::draw(sf::RenderTarget& target)
 {
-	window.draw(shape);
+	target.draw(shape);
 }
 
 void Pilka::setPosition(float newX, float newY, float newPredkoscX, float newPredkoscY)
