@@ -20,6 +20,7 @@ private:
     Pilka m_pilka;
     std::vector<Stone> blocks;
 
+
     
     
 
