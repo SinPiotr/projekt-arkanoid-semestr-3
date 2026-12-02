@@ -1,5 +1,6 @@
 #include "Game.h" 
 #include <iostream>
+#include "Scoring.h"
 
 
 game::game(sf::RenderWindow& window) : m_window(window)
@@ -26,7 +27,31 @@ game::game(sf::RenderWindow& window) : m_window(window)
 
 
 
-void game::update()
+void game::reset(Scoring& score)
+{
+    m_paletka.set();
+    m_pilka.set();
+
+    const int rows = 6;
+    const int cols = 7;
+    const float blockWidth = (width - (cols - 1) * 2.f) / cols;
+    const float blockHeight = 25.f;
+    blocks.clear();
+	score.resetScore();
+
+    for (int i = 0; i < rows; ++i)
+    {
+        for (int j = 0; j < cols; ++j)
+        {
+            Stone stone;
+            int L = (i < 1) ? 3 : (i < 3) ? 2 : 1;
+            stone.set(sf::Vector2f(j * (blockWidth + 2.f), i * (blockHeight + 2.f)), sf::Vector2f(blockWidth, blockHeight), L);
+            blocks.push_back(stone);
+        }
+    }
+}
+
+void game::update(Scoring& score)
 {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
     {
@@ -48,6 +73,7 @@ void game::update()
         if (BlockColission)
         {
             block.hit();
+			score.addScore();
         }
     }
 

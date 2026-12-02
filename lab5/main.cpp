@@ -7,6 +7,7 @@
 #include "Game.h"
 #include "Menu.h"
 #include "GameState.h"
+#include "Scoring.h"
 
 using namespace std;
 
@@ -25,6 +26,9 @@ int main()
 
 	GameState gameState;
 	
+	Scoring score;
+	score.loadingScores();
+
 
 	Menu menu(width, height);
 	GameStatus currentState = GameStatus::Menu;
@@ -57,9 +61,11 @@ int main()
 						{
 						case 0: // Nowa gra
 							currentState = GameStatus::Playing;
+							Game.reset(score);
 							break;
 						case 1: // Ostatnie wyniki
 							currentState = GameStatus::Scores;
+							score.loadingScores();
 							break;
 						case 2: // Wczytaj stan gry
 							currentState = GameStatus::Load;
@@ -100,12 +106,14 @@ int main()
 			break;
 
 		case GameStatus::Playing:
-			Game.update();
+			Game.update(score);
 			Game.render();
+			score.PrintCurrentScore(m_window);
 			break;
 
 		case GameStatus::Scores:
-			// Miejsce na rysowanie ekranu wyników (powrót klawiszem Esc)
+			
+			score.displayScores(m_window);
 			break;
 
 		case GameStatus::Load:

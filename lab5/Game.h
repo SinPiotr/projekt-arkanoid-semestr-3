@@ -5,6 +5,7 @@
 #include "Pilka.h"
 #include "Paletka.h"
 #include "GameState.h"
+#include "Scoring.h"
 
 
 class game
@@ -26,9 +27,10 @@ private:
 
 public:
     game(sf::RenderWindow& window); 
-    void update();
+    void update(Scoring& score);
     void render();
 	void load(const sf::Vector2f paletka, const sf::Vector2f pilkav, const sf::Vector2f pilkap, const std::vector<Stone>& blocks);
+    void reset(Scoring& score);
 
 	Paletka getPaddle() const { return m_paletka; }
 	Pilka getBall() const { return m_pilka; }

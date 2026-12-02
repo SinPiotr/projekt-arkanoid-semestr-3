@@ -8,7 +8,7 @@
 
 void Pilka::set()
 {
-	x = 320.0;
+	x = 380.0;
 	y = 200.0;
 	promien = 10.0;
 	predkosc_x = 3.0;

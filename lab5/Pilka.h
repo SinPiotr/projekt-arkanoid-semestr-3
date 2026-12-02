@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include "Paletka.h"
+#include "stone.h"
 
 
 using namespace std;

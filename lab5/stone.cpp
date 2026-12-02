@@ -4,6 +4,7 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 
+
 const std::array<sf::Color, 4> Stone::m_colorLUT = {
 		sf::Color::Transparent, // L = 0
 		sf::Color::Red,         // L = 1
